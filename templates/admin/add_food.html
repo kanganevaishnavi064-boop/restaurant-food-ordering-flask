@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Food - Restaurant Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <aside class="sidebar">
+
+        <h2>Restaurant Admin</h2>
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('add_food') }}">
+            Add Food
+        </a>
+
+        <a href="{{ url_for('manage_foods') }}">
+          Manage Foods
+        </a>
+        <a href="#">
+            Categories
+        </a>
+
+        <a href="#">
+            Manage Orders
+        </a>
+
+        <a href="{{ url_for('home') }}">
+            View Website
+        </a>
+
+    </aside>
+
+
+    <main class="admin-content">
+
+        <div class="admin-form">
+
+            <h2>Add New Food</h2>
+
+            {% if message %}
+                <div class="success">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                <label>
+                    Food Name
+                </label>
+
+                <input
+                    type="text"
+                    name="food_name"
+                    placeholder="Enter food name"
+                    required
+                >
+
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                    placeholder="Enter food description"
+                    required
+                ></textarea>
+
+
+                <label>
+                    Price
+                </label>
+
+                <input
+                    type="number"
+                    name="price"
+                    step="0.01"
+                    min="1"
+                    placeholder="Enter price"
+                    required
+                >
+
+
+                <label>
+                    Category
+                </label>
+
+                <select
+                    name="category_id"
+                    required
+                >
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    {% for category in categories %}
+
+                        <option value="{{ category.id }}">
+                            {{ category.category_name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <label>
+                    Food Image
+                </label>
+
+                <input
+                    type="file"
+                    name="image"
+                    accept=".png,.jpg,.jpeg,.webp"
+                    required
+                >
+
+
+                <button type="submit">
+                    Add Food
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

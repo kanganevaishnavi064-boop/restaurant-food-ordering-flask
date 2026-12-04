@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Restaurant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Restaurant</div>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('wishlist') }}">Wishlist</a>
+            <a href="{{ url_for('my_orders') }}">My Orders</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <span>Hi, {{ session.get('user_name') }}</span>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="cart-page">
+
+    <h1>Your Cart</h1>
+
+    {% if cart_items %}
+
+        <div class="cart-container">
+
+            {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <div class="cart-image">
+                        {% if item.image %}
+                            <img
+                                src="{{ url_for('static', filename='images/' + item.image) }}"
+                                alt="{{ item.food_name }}"
+                            >
+                        {% endif %}
+                    </div>
+
+                    <div class="cart-details">
+
+                        <h2>{{ item.food_name }}</h2>
+
+                        <p>{{ item.description }}</p>
+
+                        <p>
+                            Price: ₹{{ "%.2f"|format(item.price|float) }}
+                        </p>
+
+                        <form
+                            action="{{ url_for('update_cart', food_id=item.id) }}"
+                            method="POST"
+                        >
+                            <label for="quantity-{{ item.id }}">Quantity:</label>
+
+                            <input
+                                id="quantity-{{ item.id }}"
+                                type="number"
+                                name="quantity"
+                                value="{{ item.quantity }}"
+                                min="1"
+                            >
+
+                            <button type="submit">Update</button>
+                        </form>
+
+                        <p>
+                            Subtotal: ₹{{ "%.2f"|format(item.subtotal) }}
+                        </p>
+
+                        <a href="{{ url_for('remove_cart', food_id=item.id) }}">
+                            Remove
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="cart-total">
+
+                <h2>
+                    Total: ₹{{ "%.2f"|format(total) }}
+                </h2>
+
+                <a href="{{ url_for('checkout') }}">
+                    Proceed to Checkout
+                </a>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>Your cart is empty</h2>
+
+            <p>Add some delicious food from our menu.</p>
+
+            <a href="{{ url_for('menu') }}">
+                Go to Menu
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 Restaurant Food Ordering System. All Rights Reserved.
+</footer>
+
+</body>
+</html>

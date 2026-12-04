@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Successful - Restaurant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+        <a href="{{ url_for('home') }}">Restaurant</a>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+
+        {% if session.get("user_id") %}
+
+            <a href="{{ url_for('wishlist') }}">❤️ Wishlist</a>
+            <a href="{{ url_for('my_orders') }}">My Orders</a>
+            <a href="{{ url_for('profile') }}">👤 Profile</a>
+
+            <span class="user-greeting">
+                Hi, {{ session.get("user_name") }} 👋
+            </span>
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<section class="order-success">
+
+    <h1>🎉 Order Placed Successfully!</h1>
+
+    <h2>
+        Thank you, {{ session.get("user_name") }}!
+    </h2>
+
+    <p>
+        Your order has been received successfully.
+    </p>
+
+    <p>
+        Your order status is:
+        <strong>Pending</strong>
+    </p>
+
+    <div class="order-success-buttons">
+
+        <a href="{{ url_for('menu') }}" class="btn">
+            Continue Shopping
+        </a>
+
+        <a href="{{ url_for('home') }}" class="btn">
+            Go to Home
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Restaurant Food Ordering System.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

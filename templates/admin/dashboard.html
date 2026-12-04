@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Restaurant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <aside class="sidebar">
+
+        <h2>Restaurant Admin</h2>
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('add_food') }}">
+            Add Food
+        </a>
+
+        <a href="{{ url_for('manage_foods') }}">
+            Manage Foods
+        </a>
+
+        <a href="{{ url_for('manage_categories') }}">
+            Categories
+        </a>
+
+        <a href="{{ url_for('manage_orders') }}">
+            Manage Orders
+        </a>
+
+        <a href="{{ url_for('view_website') }}">
+            View Website
+        </a>
+
+    </aside>
+
+    <main class="admin-content">
+
+        <h1>Admin Dashboard</h1>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+
+                <h2>🍔</h2>
+
+                <h3>
+                    {{ total_foods }}
+                </h3>
+
+                <p>
+                    Total Foods
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>📦</h2>
+
+                <h3>
+                    {{ total_orders }}
+                </h3>
+
+                <p>
+                    Total Orders
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>👥</h2>
+
+                <h3>
+                    {{ total_users }}
+                </h3>
+
+                <p>
+                    Total Users
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>💰</h2>
+
+                <h3>
+                    ₹{{ total_revenue }}
+                </h3>
+
+                <p>
+                    Total Revenue
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

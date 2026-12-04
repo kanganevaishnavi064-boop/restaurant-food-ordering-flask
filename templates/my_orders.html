@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders - Restaurant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+        <a href="{{ url_for('home') }}">Restaurant</a>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('my_orders') }}">My Orders</a>
+
+        {% if session.get("user_id") %}
+
+            <span>
+                Hi, {{ session.get("user_name") }} 👋
+            </span>
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<div class="orders-container">
+
+    <h1 class="orders-title">
+        📦 My Orders
+    </h1>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <div class="order-header">
+
+                    <div class="order-id">
+                        Order #{{ order.id }}
+                    </div>
+
+                    <div class="order-date">
+                        📅 {{ order.created_at }}
+                    </div>
+
+                </div>
+
+
+                <div class="order-details">
+
+                    <div class="detail-box">
+                        <strong>💰 Total Amount</strong>
+                        <span>
+                            ₹{{ "%.2f"|format(order.total_amount|float) }}
+                        </span>
+                    </div>
+
+
+                    <div class="detail-box">
+                        <strong>💳 Payment Method</strong>
+                        <span>
+                            {{ order.payment_method }}
+                        </span>
+                    </div>
+
+
+                    <div class="detail-box">
+                        <strong>💵 Payment Status</strong>
+                        <span>
+                            {{ order.payment_status }}
+                        </span>
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <strong>📦 Order Status</strong>
+
+                        {% if order.order_status == "Pending" %}
+
+                            <span class="status status-pending">
+                                Pending
+                            </span>
+
+                        {% elif order.order_status == "Preparing" %}
+
+                            <span class="status status-preparing">
+                                Preparing
+                            </span>
+
+                        {% elif order.order_status == "Out for Delivery" %}
+
+                            <span class="status status-out">
+                                Out for Delivery
+                            </span>
+
+                        {% elif order.order_status == "Delivered" %}
+
+                            <span class="status status-delivered">
+                                Delivered
+                            </span>
+
+                        {% elif order.order_status == "Cancelled" %}
+
+                            <span class="status status-cancelled">
+                                Cancelled
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-pending">
+                                {{ order.order_status }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="detail-box">
+                        <strong>👤 Customer</strong>
+                        <span>
+                            {{ order.customer_name }}
+                        </span>
+                    </div>
+
+
+                    <div class="detail-box">
+                        <strong>📞 Phone</strong>
+                        <span>
+                            {{ order.phone }}
+                        </span>
+                    </div>
+
+
+                    <div class="detail-box address-box">
+                        <strong>📍 Delivery Address</strong>
+                        <span>
+                            {{ order.address }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+
+            <h2>🛒 No Orders Yet</h2>
+
+            <p>
+                You haven't placed any orders yet.
+                Start ordering your favourite food!
+            </p>
+
+            <a href="{{ url_for('menu') }}" class="shop-btn">
+                Browse Menu 🍕
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

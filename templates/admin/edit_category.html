@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Category - Restaurant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user-style.css') }}">
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>Restaurant</h2>
+        <h3>Admin</h3>
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('add_food') }}">
+            Add Food
+        </a>
+
+        <a href="{{ url_for('manage_foods') }}">
+            Manage Foods
+        </a>
+
+        <a href="{{ url_for('manage_categories') }}">
+            Categories
+        </a>
+
+        <a href="{{ url_for('manage_orders') }}">
+            Manage Orders
+        </a>
+
+        <a href="{{ url_for('home') }}">
+            View Website
+        </a>
+
+    </aside>
+
+
+    <main class="admin-content">
+
+        <div class="admin-form-container">
+
+            <h1>Edit Category</h1>
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+
+            <form method="POST">
+
+                <label for="category_name">
+                    Category Name
+                </label>
+
+                <input
+                    type="text"
+                    id="category_name"
+                    name="category_name"
+                    value="{{ category.category_name }}"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Update Category
+                </button>
+
+                <a
+                    href="{{ url_for('manage_categories') }}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

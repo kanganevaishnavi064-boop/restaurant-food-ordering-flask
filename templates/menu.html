@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu - Restaurant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+        <a href="{{ url_for('home') }}">Restaurant</a>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+
+        {% if session.get("user_id") %}
+
+            <a href="{{ url_for('wishlist') }}">❤️ Wishlist</a>
+            <a href="{{ url_for('my_orders') }}">My Orders</a>
+            <a href="{{ url_for('profile') }}">👤 Profile</a>
+
+            <span class="user-greeting">
+                Hi, {{ session.get("user_name") }} 👋
+            </span>
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<section class="container">
+
+    <h1>Our Menu</h1>
+
+    <div class="food-container">
+
+        {% if foods %}
+
+            {% for food in foods %}
+
+                <div class="food-card">
+
+                    {% if food.image %}
+                        <img
+                            src="{{ url_for('static', filename='images/' + food.image) }}"
+                            alt="{{ food.food_name }}"
+                        >
+                    {% endif %}
+
+                    <div class="food-info">
+
+                        <h3>{{ food.food_name }}</h3>
+
+                        {% if food.category_name %}
+                            <p class="category">
+                                Category: {{ food.category_name }}
+                            </p>
+                        {% endif %}
+
+                        <p>{{ food.description }}</p>
+
+                        <h2>₹{{ food.price }}</h2>
+
+                        <a
+                            href="{{ url_for('add_to_cart', food_id=food.id) }}"
+                            class="cart-btn"
+                        >
+                            🛒 Add to Cart
+                        </a>
+
+                        {% if session.get("user_id") %}
+
+                            <a
+                                href="{{ url_for('add_to_wishlist', food_id=food.id) }}"
+                                class="wishlist-btn"
+                            >
+                                ❤️ Add to Wishlist
+                            </a>
+
+                            <a
+                                href="{{ url_for('review', food_id=food.id) }}"
+                                class="food-review-btn"
+                            >
+                                ⭐ Review Food
+                            </a>
+
+                        {% else %}
+
+                            <a
+                                href="{{ url_for('login') }}"
+                                class="wishlist-btn"
+                            >
+                                ❤️ Login to Wishlist
+                            </a>
+
+                            <a
+                                href="{{ url_for('login') }}"
+                                class="food-review-btn"
+                            >
+                                ⭐ Login to Review
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No food items available.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>
+        © 2026 Restaurant Food Ordering System.
+        All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>

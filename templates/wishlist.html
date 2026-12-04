@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist - Restaurant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Restaurant
+    </div>
+
+    <nav>
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('wishlist') }}">❤️ Wishlist</a>
+        <a href="{{ url_for('my_orders') }}">My Orders</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+
+        {% if session.get("user_id") %}
+
+            <span>
+                Hi, {{ session.get("user_name") }} 👋
+            </span>
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+<main class="wishlist-container">
+
+    <h1 class="wishlist-title">
+        ❤️ My Wishlist
+    </h1>
+
+
+    {% if foods %}
+
+        <div class="wishlist-grid">
+
+            {% for item in foods %}
+
+                <div class="wishlist-card">
+
+                    {% if item.image %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/' + item.image) }}"
+                            alt="{{ item.food_name }}"
+                            class="wishlist-image"
+                        >
+
+                    {% endif %}
+
+
+                    <div class="wishlist-content">
+
+                        <h2>
+                            {{ item.food_name }}
+                        </h2>
+
+
+                        {% if item.category_name %}
+
+                            <span class="category">
+                                {{ item.category_name }}
+                            </span>
+
+                        {% endif %}
+
+
+                        <p class="description">
+                            {{ item.description }}
+                        </p>
+
+
+                        <div class="price">
+                            ₹{{ "%.2f"|format(item.price|float) }}
+                        </div>
+
+
+                        <div class="wishlist-buttons">
+
+                            <a
+                                href="{{ url_for('add_to_cart', food_id=item.id) }}"
+                                class="cart-btn"
+                            >
+                                🛒 Add to Cart
+                            </a>
+
+                            <a
+                                href="{{ url_for('remove_wishlist', food_id=item.id) }}"
+                                class="remove-btn"
+                            >
+                                ❌ Remove
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-wishlist">
+
+            <h2>
+                💔 Your Wishlist is Empty
+            </h2>
+
+            <p>
+                Save your favourite foods here
+                and order them anytime!
+            </p>
+
+            <a
+                href="{{ url_for('menu') }}"
+                class="browse-btn"
+            >
+                🍕 Browse Menu
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+
+<footer>
+    © 2026 Restaurant Food Ordering System. All Rights Reserved.
+</footer>
+
+</body>
+</html>

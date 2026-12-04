@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Food Ordering System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+        <a href="{{ url_for('home') }}">Restaurant</a>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+
+        {% if session.get("user_id") %}
+
+            <a href="{{ url_for('wishlist') }}">❤️ Wishlist</a>
+            <a href="{{ url_for('my_orders') }}">My Orders</a>
+            <a href="{{ url_for('profile') }}">👤 Profile</a>
+
+            <span class="user-greeting">
+                Hi, {{ session.get("user_name") }} 👋
+            </span>
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+{% if session.get("user_id") %}
+
+<section class="welcome-section">
+
+    <h2>
+        Welcome, {{ session.get("user_name") }}! 🎉
+    </h2>
+
+    <p>
+        We're happy to have you back.
+        Order your favourite food and enjoy your meal! 🍕🍔
+    </p>
+
+</section>
+
+{% endif %}
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Delicious Food, Delivered To You</h1>
+
+        <p>
+            Order your favourite food from our restaurant
+            and enjoy delicious meals at your doorstep.
+        </p>
+
+        <a href="{{ url_for('menu') }}" class="btn">
+            Order Now
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="container">
+
+    <h2>Food Categories</h2>
+
+    <div class="category-container">
+
+        <div class="category-card">
+            <h3>Pizza 🍕</h3>
+            <p>Delicious cheesy pizzas</p>
+        </div>
+
+        <div class="category-card">
+            <h3>Burger 🍔</h3>
+            <p>Fresh and tasty burgers</p>
+        </div>
+
+        <div class="category-card">
+            <h3>Pasta 🍝</h3>
+            <p>Hot and delicious pasta</p>
+        </div>
+
+        <div class="category-card">
+            <h3>Drinks 🥤</h3>
+            <p>Refreshing beverages</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="container">
+
+    <h2>Featured Foods</h2>
+
+    <div class="food-container">
+
+        <div class="food-card">
+
+            <img
+                src="{{ url_for('static', filename='images/pizza.png') }}"
+                alt="Pizza"
+            >
+
+            <h3>Pizza</h3>
+
+            <p>Delicious cheesy pizza</p>
+
+            <a href="{{ url_for('menu') }}" class="btn">
+                View Menu
+            </a>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img
+                src="{{ url_for('static', filename='images/burger.png') }}"
+                alt="Burger"
+            >
+
+            <h3>Burger</h3>
+
+            <p>Fresh and tasty burger</p>
+
+            <a href="{{ url_for('menu') }}" class="btn">
+                View Menu
+            </a>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img
+                src="{{ url_for('static', filename='images/pasta.png') }}"
+                alt="Pasta"
+            >
+
+            <h3>Pasta</h3>
+
+            <p>Hot and delicious pasta</p>
+
+            <a href="{{ url_for('menu') }}" class="btn">
+                View Menu
+            </a>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img
+                src="{{ url_for('static', filename='images/drink.png') }}"
+                alt="Drinks"
+            >
+
+            <h3>Drinks</h3>
+
+            <p>Refreshing cold drinks</p>
+
+            <a href="{{ url_for('menu') }}" class="btn">
+                View Menu
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Restaurant Food Ordering System.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Food - Restaurant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+        <a href="{{ url_for('home') }}">Restaurant</a>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('wishlist') }}">❤️ Wishlist</a>
+        <a href="{{ url_for('my_orders') }}">My Orders</a>
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+
+        <span>
+            Hi, {{ session.get("user_name") }} 👋
+        </span>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+    </div>
+
+</nav>
+
+
+<div class="review-container">
+
+    <div class="review-form">
+
+        <h2>
+            ⭐ Review Food
+        </h2>
+
+
+        {% if food.image %}
+
+            <img
+                src="{{ url_for('static', filename='images/' + food.image) }}"
+                alt="{{ food.food_name }}"
+                class="food-image"
+            >
+
+        {% endif %}
+
+
+        <h3 class="food-name">
+            {{ food.food_name }}
+        </h3>
+
+
+        {% if message %}
+
+            <div class="success-message">
+                ✅ {{ message }}
+            </div>
+
+        {% endif %}
+
+
+        {% if error %}
+
+            <div class="error-message">
+                ❌ {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            <div class="review-field">
+
+                <label for="rating">
+                    Rating
+                </label>
+
+                <select
+                    name="rating"
+                    id="rating"
+                    required
+                >
+
+                    <option value="">
+                        Select Rating
+                    </option>
+
+                    <option value="5">
+                        ⭐⭐⭐⭐⭐ Excellent
+                    </option>
+
+                    <option value="4">
+                        ⭐⭐⭐⭐ Very Good
+                    </option>
+
+                    <option value="3">
+                        ⭐⭐⭐ Good
+                    </option>
+
+                    <option value="2">
+                        ⭐⭐ Average
+                    </option>
+
+                    <option value="1">
+                        ⭐ Poor
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="review-field">
+
+                <label for="review">
+                    Your Review
+                </label>
+
+                <textarea
+                    name="review"
+                    id="review"
+                    placeholder="Write your review..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-review-btn"
+            >
+                ⭐ Submit Review
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="review-section">
+
+        <h2 class="review-title">
+            Customer Reviews
+        </h2>
+
+
+        {% if reviews %}
+
+            {% for r in reviews %}
+
+                <div class="review-card">
+
+                    <div class="review-header">
+
+                        <div class="review-user">
+                            👤 {{ r.name }}
+                        </div>
+
+                        <div class="review-stars">
+
+                            {% for i in range(1, 6) %}
+
+                                {% if i <= r.rating %}
+                                    ⭐
+                                {% else %}
+                                    ☆
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="review-text">
+                        {{ r.review }}
+                    </p>
+
+
+                    <div class="review-date">
+                        📅 {{ r.created_at }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="no-reviews">
+                ⭐ No reviews yet.
+                Be the first to review this food!
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>
+        © 2026 Restaurant Food Ordering System.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

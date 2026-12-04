@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Food - Restaurant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>Restaurant<br>Admin</h2>
+
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('add_food') }}">Add Food</a>
+
+        <a href="{{ url_for('manage_foods') }}">Manage Foods</a>
+
+        <a href="{{ url_for('manage_categories') }}">Categories</a>
+
+        <a href="{{ url_for('manage_orders') }}">Manage Orders</a>
+
+        <a href="{{ url_for('home') }}">View Website</a>
+
+    </aside>
+
+
+    <main class="admin-content">
+
+        <div class="admin-form">
+
+            <h1>Edit Food</h1>
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                <label>Food Name</label>
+
+                <input type="text"
+                       name="food_name"
+                       value="{{ food.food_name }}"
+                       required>
+
+
+                <label>Description</label>
+
+                <textarea name="description"
+                          required>{{ food.description }}</textarea>
+
+
+                <label>Price</label>
+
+                <input type="number"
+                       name="price"
+                       step="0.01"
+                       value="{{ food.price }}"
+                       required>
+
+
+                <label>Category</label>
+
+                <select name="category_id" required>
+
+                    {% for category in categories %}
+
+                        <option value="{{ category.id }}"
+                            {% if category.id == food.category_id %}
+                                selected
+                            {% endif %}>
+                            {{ category.category_name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <label>Current Image</label>
+
+                {% if food.image %}
+
+                    <img class="edit-food-image"
+                         src="{{ url_for('static', filename='images/' + food.image) }}"
+                         alt="{{ food.food_name }}">
+
+                {% else %}
+
+                    <p>No image available.</p>
+
+                {% endif %}
+
+
+                <label>Change Image</label>
+
+                <input type="file"
+                       name="image"
+                       accept="image/*">
+
+
+                <button type="submit"
+                        class="admin-btn">
+                    Update Food
+                </button>
+
+
+                <a href="{{ url_for('manage_foods') }}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

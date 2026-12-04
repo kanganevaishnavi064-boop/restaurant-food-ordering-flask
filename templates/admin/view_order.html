@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Order - Restaurant Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user-style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <aside class="sidebar">
+
+        <h2>Restaurant Admin</h2>
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('add_food') }}">
+            Add Food
+        </a>
+
+        <a href="{{ url_for('manage_foods') }}">
+            Manage Foods
+        </a>
+
+        <a href="{{ url_for('manage_categories') }}">
+            Categories
+        </a>
+
+        <a href="{{ url_for('manage_orders') }}">
+            Manage Orders
+        </a>
+
+        <a href="{{ url_for('view_website') }}">
+            View Website
+        </a>
+
+    </aside>
+
+    <main class="admin-content">
+
+        <div class="admin-container">
+
+            <h1>Order Details</h1>
+
+            <div class="order-details">
+
+                <h2>Order #{{ order.id }}</h2>
+
+                <p>
+                    <strong>Customer Name:</strong>
+                    {{ order.customer_name }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ order.phone }}
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    {{ order.address }}
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    {{ order.payment_method }}
+                </p>
+
+                <p>
+                    <strong>Payment Status:</strong>
+                    {{ order.payment_status }}
+                </p>
+
+                <p>
+                    <strong>Order Status:</strong>
+                    {{ order.order_status }}
+                </p>
+
+                <p>
+                    <strong>Order Date:</strong>
+                    {{ order.created_at }}
+                </p>
+
+            </div>
+
+            <h2>Ordered Items</h2>
+
+            {% if order_items %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Food</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in order_items %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.food_name }}
+                        </td>
+
+                        <td>
+                            ₹{{ item.price }}
+                        </td>
+
+                        <td>
+                            {{ item.quantity }}
+                        </td>
+
+                        <td>
+                            ₹{{ item.price * item.quantity }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <p>No items found for this order.</p>
+
+            {% endif %}
+
+            <div class="order-total">
+
+                <h2>
+                    Total Amount: ₹{{ order.total_amount }}
+                </h2>
+
+            </div>
+
+            <div class="admin-actions">
+
+                <a href="{{ url_for('update_order', order_id=order.id) }}"
+                   class="admin-btn">
+                    Update Order
+                </a>
+
+                <a href="{{ url_for('manage_orders') }}"
+                   class="cancel-btn">
+                    Back to Orders
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
